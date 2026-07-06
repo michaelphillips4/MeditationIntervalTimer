@@ -1,5 +1,3 @@
-
-// vite.config.ts
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
@@ -9,13 +7,24 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      // add this to cache all the imports
       workbox: {
-        globPatterns: ["**/*"],
+        // Only match build output files, not public assets
+        globPatterns: ["**/*.{js,css,html}"],
+        // Clean up outdated caches
+        cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
       },
-      // add this to cache all the
-      // static assets in the public folder
-      includeAssets: ["**/*"],
+      // Cache static assets from public folder
+      includeAssets: [
+        "**/*.png",
+        "**/*.jpg",
+        "**/*.jpeg",
+        "**/*.svg",
+        "**/*.ico",
+        "**/*.mp3",
+        "**/*.webmanifest"
+      ],
       manifest: {
         theme_color: "#f7f7f8",
         background_color: "#f7f7f8",
@@ -47,6 +56,11 @@ export default defineConfig({
             type: "image/png",
           },
         ],
+      },
+      registerType: "autoUpdate",
+      devOptions: {
+        enabled: true,
+        type: "module",
       },
     }),
   ],
